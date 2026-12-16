@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshClean Laundry — Bersih, Wangi & Antar Jemput Gratis</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #14b8a6;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdfa 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero h1 {
+      font-size: 2.9rem;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(2, 132, 199, 0.15);
+    }
+
+    .stat-item h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .hero-card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      text-align: center;
+    }
+
+    .washing-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .promo-tag {
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* Section General */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 50px;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-light);
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Pricing */
+    .pricing-section {
+      background: var(--bg-light);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .price-card {
+      background: var(--white);
+      padding: 32px 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .price-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0;
+    }
+
+    .price-amount span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 26px;
+    }
+
+    .price-list li {
+      padding: 7px 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Interactive Booking & Tracking Grid */
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .box-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .box-card > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .estimate-box {
+      background: var(--primary-light);
+      padding: 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .estimate-box span {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .estimate-box strong {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+
+    /* Tracking Result */
+    .track-input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .track-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .track-hint code {
+      background: var(--bg-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .track-result {
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--bg-light);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .track-steps {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .step.done {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .step.done .step-dot {
+      background: var(--accent);
+    }
+
+    .step.active .step-dot {
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .order-alert {
+      margin-top: 18px;
+      padding: 16px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.94rem;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--bg-light);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-bottom: 10px;
+    }
+
+    .testi-author {
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .testi-role {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    footer p, footer li {
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      list-style: none;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid #1e293b;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid, .interactive-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        🧺 Fresh<span>Clean</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#harga">Daftar Harga</a></li>
+          <li><a href="#pesan">Pesan & Lacak</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#pesan" class="btn btn-primary">Pesan Sekarang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">✨ Gratis Antar-Jemput Area Kota</span>
+        <h1>Cucian Menumpuk? Serahkan ke <span>FreshClean Laundry</span></h1>
+        <p>Layanan cuci kiloan dan satuan higienis dengan deterjen ramah lingkungan, setrika uap rapi, dan parfum tahan lama. Pesan dari rumah, kami jemput dalam 30 menit!</p>
+        <div class="hero-actions">
+          <a href="#pesan" class="btn btn-primary">Pesan Antar-Jemput</a>
+          <a href="#harga" class="btn btn-outline">Lihat Daftar Harga</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>12.000+</h3>
+            <p>Pelanggan Puas</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.9/5</h3>
+            <p>Rating Google</p>
+          </div>
+          <div class="stat-item">
+            <h3>3 Jam</h3>
+            <p>Layanan Express</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="washing-icon">🫧</div>
+        <span class="promo-tag">PROMO PELANGGAN BARU</span>
+        <h3>Diskon 20% Cuci Komplit</h3>
+        <p style="color: var(--text-muted); margin: 10px 0 20px; font-size: 0.95rem;">
+          1 Mesin untuk 1 Pelanggan (Anti Campur!). Pakaian putih tetap cemerlang dan wangi seharian.
+        </p>
+        <a href="#pesan" class="btn btn-primary" style="width: 100%;">Klaim Promo & Hitung Biaya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan -->
+  <section id="keunggulan">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kenapa Memilih FreshClean?</h2>
+        <p>Kami menjaga kualitas pakaian kesayangan Anda dengan standar pencucian profesional.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🚚</span>
+          <h3>Gratis Antar Jemput</h3>
+          <p>Kurir kami siap menjemput dan mengantar cucian ke rumah atau kos Anda tanpa biaya tambahan (min. 3 kg).</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧼</span>
+          <h3>1 Mesin 1 Pelanggan</h3>
+          <p>Pakaian Anda tidak pernah dicampur dengan pelanggan lain sehingga lebih higienis dan bebas tertukar.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Tepat Waktu & Express</h3>
+          <p>Butuh pakaian cepat? Tersedia layanan Kilat 6 jam dan Express 3 jam siap pakai.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌸</span>
+          <h3>Parfum Premium</h3>
+          <p>Pilihan aroma sakura, ocean fresh, hingga lavender yang lembut dan awet hingga 2 minggu di lemari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daftar Harga -->
+  <section id="harga" class="pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Daftar Harga Transparan</h2>
+        <p>Harga terjangkau tanpa biaya tersembunyi. Pilih paket sesuai kebutuhan Anda.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Cuci Kering Lipat</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Cocok untuk pakaian santai sehari-hari</p>
+            <div class="price-amount">Rp 6.000 <span>/ kg</span></div>
+            <ul class="price-list">
+              <li>Cuci bersih & pengeringan mesin</li>
+              <li>Lipat rapi & wangi</li>
+              <li>Selesai dalam 2 hari</li>
+              <li>Plastik kemasan higienis</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="pilihPaket('lipat')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="price-card popular">
+          <span class="popular-badge">Paling Laris</span>
+          <div>
+            <h3>Cuci Komplit Reguler</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Cuci bersih + setrika uap super rapi</p>
+            <div class="price-amount">Rp 8.000 <span>/ kg</span></div>
+            <ul class="price-list">
+              <li>Cuci + Setrika Uap Boiler</li>
+              <li>Gratis pilih 5 aroma parfum</li>
+              <li>Selesai dalam 2 hari</li>
+              <li>Gratis antar-jemput (min. 3 kg)</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="pilihPaket('komplit')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Cuci Komplit Express</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Solusi cepat untuk acara mendadak</p>
+            <div class="price-amount">Rp 15.000 <span>/ kg</span></div>
+            <ul class="price-list">
+              <li>Selesai dalam 3 - 6 jam</li>
+              <li>Cuci + Setrika Uap + Parfum</li>
+              <li>Prioritas antar-jemput kurir</li>
+              <li>Garansi rapi dan siap pakai</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="pilihPaket('express')">Pilih Paket Ini</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Bedcover & Sepatu</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Perawatan khusus item ukuran besar</p>
+            <div class="price-amount">Rp 25.000 <span>/ pcs</span></div>
+            <ul class="price-list">
+              <li>Deep clean anti tungau & bakteri</li>
+              <li>Pengeringan maksimal anti apek</li>
+              <li>Sepatu dicuci manual sikat halus</li>
+              <li>Kemasan tas spundbond rapi</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="pilihPaket('satuan')">Pilih Paket Ini</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pesan & Lacak Interaktif -->
+  <section id="pesan">
+    <div class="container">
+      <div class="section-header">
+        <h2>Pesan Online & Lacak Cucian</h2>
+        <p>Hitung estimasi biaya, pesan penjemputan kurir, atau cek status cucian Anda secara real-time.</p>
+      </div>
+
+      <div class="interactive-grid">
+        <!-- Form Pemesanan & Kalkulator -->
+        <div class="box-card">
+          <h3>📱 Form Order & Kalkulator Biaya</h3>
+          <p>Isi data di bawah ini untuk menjadwalkan penjemputan gratis.</p>
+
+          <form id="orderForm" onsubmit="submitOrder(event)">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+            </div>
+
+            <div class="form-group">
+              <label for="whatsapp">Nomor WhatsApp</label>
+              <input type="tel" id="whatsapp" class="form-control" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div class="form-group">
+              <label for="alamat">Alamat Penjemputan</label>
+              <input type="text" id="alamat" class="form-control" placeholder="Jl. Merdeka No. 12, Kecamatan..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="layanan">Pilih Layanan</label>
+              <select id="layanan" class="form-control" onchange="hitungEstimasi()">
+                <option value="8000" data-name="Cuci Komplit Reguler">Cuci Komplit Reguler (Rp 8.000/kg)</option>
+                <option value="6000" data-name="Cuci Kering Lipat">Cuci Kering Lipat (Rp 6.000/kg)</option>
+                <option value="15000" data-name="Cuci Komplit Express">Cuci Komplit Express 3-6 Jam (Rp 15.000/kg)</option>
+                <option value="25000" data-name="Bedcover / Sepatu">Cuci Bedcover / Sepatu (Rp 25.000/pcs)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="berat">Perkiraan Berat (Kg) / Jumlah (Pcs)</label>
+              <input type="number" id="berat" class="form-control" value="3" min="1" max="100" oninput="hitungEstimasi()" required>
+            </div>
+
+            <div class="estimate-box">
+              <span>Estimasi Total Biaya:</span>
+              <strong id="totalHarga">Rp 24.000</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesanan Jemput Kurir</button>
+          </form>
+
+          <div id="orderAlert" class="order-alert"></div>
+        </div>
+
+        <!-- Lacak Status Cucian -->
+        <div class="box-card">
+          <h3>🔍 Lacak Status Cucian</h3>
+          <p>Masukkan kode resi nota Anda untuk melihat proses pencucian saat ini.</p>
+
+          <div class="form-group">
+            <label for="kodeResi">Kode Resi Laundry</label>
+            <div class="track-input-group">
+              <input type="text" id="kodeResi" class="form-control" placeholder="Masukkan kode (cth: FC-101)">
+              <button type="button" class="btn btn-primary" onclick="lacakCucian()">Lacak</button>
+            </div>
+            <p class="track-hint">
+              Coba klik contoh kode demo: 
+              <code onclick="isiResi('FC-101')">FC-101</code> 
+              <code onclick="isiResi('FC-102')">FC-102</code>
+            </p>
+          </div>
+
+          <div id="trackResult" class="track-result">
+            <!-- Hasil tracking muncul via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>Kata Pelanggan Kami</h2>
+        <p>Kepuasan pelanggan adalah prioritas utama layanan kami.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Sangat terbantu karena ada antar-jemput gratis! Bajunya selalu rapi, wangi sakura, dan tidak pernah tertukar sama sekali."</p>
+          <div class="testi-author">Rina Wulandari</div>
+          <div class="testi-role">Karyawan Swasta</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Pernah butuh jas dan kemeja mendadak buat meeting, pakai layanan Express 3 jam beneran selesai tepat waktu dan licin banget."</p>
+          <div class="testi-author">Dimas Pratama</div>
+          <div class="testi-role">Pengusaha</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Bedcover tebal saya dicuci di sini hasilnya empuk lagi, bersih dari noda dan wanginya tahan lama. Recommended banget!"</p>
+          <div class="testi-author">Ibu Sari</div>
+          <div class="testi-role">Ibu Rumah Tangga</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>🧺 FreshClean Laundry</h4>
+          <p>Solusi laundry modern yang bersih, wangi, higienis, dan praktis dengan layanan antar-jemput langsung ke depan pintu rumah Anda.</p>
+        </div>
+        <div>
+          <h4>Jam Operasional</h4>
+          <ul>
+            <li>Senin - Sabtu: 07.00 - 21.00 WIB</li>
+            <li>Minggu: 08.00 - 18.00 WIB</li>
+            <li>Tanggal Merah: Tetap Buka</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hubungi Kami</h4>
+          <ul>
+            <li>📍 Jl. Sudirman No. 88, Indonesia</li>
+            <li>📞 WhatsApp: 0812-3456-7890</li>
+            <li>✉️ halo@freshcleanlaundry.id</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 FreshClean Laundry. Demo Website Usaha Laundry.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Interaktif -->
+  <script>
+    // Toggle Menu Mobile
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('show');
+    }
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    // Hitung Estimasi Harga
+    function hitungEstimasi() {
+      const hargaSatuan = parseInt(document.getElementById('layanan').value);
+      const berat = parseInt(document.getElementById('berat').value) || 0;
+      const total = hargaSatuan * berat;
+      document.getElementById('totalHarga').textContent = formatRupiah(total);
+    }
+
+    // Pilih Paket dari Kartu Harga -> Scroll ke Form
+    function pilihPaket(jenis) {
+      const select = document.getElementById('layanan');
+      if (jenis === 'lipat') select.selectedIndex = 1;
+      if (jenis === 'komplit') select.selectedIndex = 0;
+      if (jenis === 'express') select.selectedIndex = 2;
+      if (jenis === 'satuan') select.selectedIndex = 3;
+      hitungEstimasi();
+      document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Database Simulasi Tracking Cucian
+    const databaseTracking = {
+      'FC-101': {
+        nama: 'Andi Wijaya',
+        layanan: 'Cuci Komplit Reguler (5 kg)',
+        estimasi: 'Selesai Hari Ini, 17.00 WIB',
+        step: 3 // 1: Diterima, 2: Dicuci, 3: Disetrika, 4: Siap Antar
+      },
+      'FC-102': {
+        nama: 'Siti Aminah',
+        layanan: 'Cuci Komplit Express (3 kg)',
+        estimasi: 'Siap Diantar Kurir',
+        step: 4
+      }
+    };
+
+    // Submit Pesanan Baru (Simulasi)
+    function submitOrder(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const selectLayanan = document.getElementById('layanan');
+      const namaLayanan = selectLayanan.options[selectLayanan.selectedIndex].getAttribute('data-name');
+      const berat = document.getElementById('berat').value;
+      const totalText = document.getElementById('totalHarga').textContent;
+
+      // Generate kode resi acak
+      const randomNum = Math.floor(200 + Math.random() * 799);
+      const kodeBaru = `FC-${randomNum}`;
+
+      // Simpan ke database simulasi
+      databaseTracking[kodeBaru] = {
+        nama: nama,
+        layanan: `${namaLayanan} (${berat} kg/pcs)`,
+        estimasi: 'Kurir sedang menuju lokasi penjemputan',
+        step: 1
+      };
+
+      const alertBox = document.getElementById('orderAlert');
+      alertBox.style.display = 'block';
+      alertBox.innerHTML = `
+        <strong>✅ Pesanan Berhasil Dibuat!</strong><br>
+        Terima kasih Kak <b>${nama}</b>. Estimasi tagihan: <b>${totalText}</b>.<br>
+        Kode Resi Anda: <b style="font-size:1.05rem;">${kodeBaru}</b> 
+        <button type="button" onclick="isiResi('${kodeBaru}')" style="margin-left:8px; padding:3px 8px; border-radius:5px; border:1px solid #166534; background:#fff; cursor:pointer; font-weight:600;">Lacak Resi Ini</button>
+      `;
+
+      document.getElementById('orderForm').reset();
+      hitungEstimasi();
+    }
+
+    // Isi kode resi otomatis & jalankan pencarian
+    function isiResi(kode) {
+      document.getElementById('kodeResi').value = kode;
+      lacakCucian();
+    }
+
+    // Fungsi Lacak Cucian
+    function lacakCucian() {
+      const input = document.getElementById('kodeResi').value.trim().toUpperCase();
+      const resultBox = document.getElementById('trackResult');
+      resultBox.style.display = 'block';
+
+      const data = databaseTracking[input];
+      if (!data) {
+        resultBox.innerHTML = `
+          <p style="color:#dc2626; font-weight:600;">❌ Kode resi "${input || '-'}" tidak ditemukan.</p>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Silakan coba kode <b>FC-101</b>, <b>FC-102</b>, atau buat pesanan baru di sebelah kiri.</p>
+        `;
+        return;
+      }
+
+      const steps = [
+        'Pesanan Diterima / Dijemput Kurir',
+        'Proses Cuci & Pengeringan',
+        'Proses Setrika Uap & Parfum',
+        'Selesai & Siap Antar ke Rumah'
+      ];
+
+      let stepsHtml = '';
+      steps.forEach((label, idx) => {
+        const stepNum = idx + 1;
+        let cls = '';
+        let icon = stepNum;
+        if (stepNum < data.step) {
+          cls = 'done';
+          icon = '✓';
+        } else if (stepNum === data.step) {
+          cls = 'done active';
+          icon = '●';
+        }
+        stepsHtml += `
+          <div class="step ${cls}">
+            <div class="step-dot">${icon}</div>
+            <span>${label}</span>
+          </div>
+        `;
+      });
+
+      resultBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+          <div>
+            <strong style="font-size:1.05rem;">${data.nama}</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">${data.layanan}</div>
+          </div>
+          <span style="background:var(--primary-light); color:var(--primary-dark); padding:4px 10px; border-radius:20px; font-size:0.8rem; font-weight:700;">${input}</span>
+        </div>
+        <div style="margin-top:10px; font-size:0.88rem; color:var(--primary-dark); font-weight:600;">
+          🕒 Status: ${data.estimasi}
+        </div>
+        <div class="track-steps">
+          ${stepsHtml}
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
